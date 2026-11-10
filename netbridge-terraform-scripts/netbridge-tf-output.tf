@@ -2,8 +2,15 @@
 
 
 output "win-vm-ip" {
+
   description = "VM private IPs"
-  value       = azurerm_network_interface.win-vm-nic.private_ip_address
+  value = [
+    for vnic in azurerm_network_interface.vmnic :
+    {
+      vm_name       = vnic.name
+      vm_ip_address = vnic.ip_configuration[0].private_ip_address
+    }
+  ]
 }
 
 

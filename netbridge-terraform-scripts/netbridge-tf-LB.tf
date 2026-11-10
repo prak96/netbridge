@@ -11,13 +11,13 @@ resource "azurerm_lb" "LB" {
   resource_group_name = azurerm_resource_group.my_rg.name
   sku = "Standard"
   sku_tier = "Regional"
-  
+
   frontend_ip_configuration {
+
     name = "internal-frontend"
     subnet_id = azurerm_subnet.subnet[count.index].id
     private_ip_address_allocation = "Dynamic"
   }
-  
   tags = merge(local.my_tags, {
     "service" = "loadBalancer"
   })
@@ -32,23 +32,27 @@ resource "azurerm_lb_backend_address_pool" "LBpool" {
 
 # Azure Load Balancer PROBE
 resource "azurerm_lb_probe" "LBprobe" {
-    loadbalancer_id = azurerm_lb.LB.id
+    count = length(var.env_names)
+
+    loadbalancer_id = azurerm_lb.LB[count.index].id
     name = "${local.my_tags.project}-${local.my_tags.usedBy}-LBprobe"
-    
+
     port = 80
     protocol = "Tcp"
-    
+
 }
 
 # Azure Load Balancing RULE
 resource "azurerm_lb_rule" "httpRule" {
+    count = length(var.env_names)
+
     backend_port = 80
     frontend_ip_configuration_name = "internal_frontend"
     frontend_port = 80
-    loadbalancer_id = azurerm_lb.LB.id
+    loadbalancer_id = azurerm_lb.LB[count.index].id
     name = "${local.my_tags.project}-${local.my_tags.usedBy}-LBrule"
     protocol = "Tcp"
-    probe_id = azurerm_lb_probe.LBprobe.id
+    probe_id = azurerm_lb_probe.LBprobe[count.index].id
     disable_outbound_snat = true
 }
 
@@ -57,5 +61,4 @@ resource "azurerm_lb_rule" "httpRule" {
 #     backend_address_pool_id = azurerm_lb_backend_address_pool.LBpool.id
 #     ip_configuration_name = "internal"
 #     network_interface_id = 
-    
 # }

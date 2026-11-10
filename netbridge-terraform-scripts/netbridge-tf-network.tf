@@ -87,5 +87,5 @@ resource "azurerm_route_table" "routeTable" {
 #   next_hop_type = "value"
 #   resource_group_name = "value"
 #   route_table_name = "value"
-  
+
 # }

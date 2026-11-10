@@ -67,10 +67,16 @@ variable "env_names" {
 }
 
 
-# variable "win-username" {
-#   type = string
-#   description = "Enter VM Username"
-# }
+
+variable "win-username" {
+  type        = string
+  description = "Enter VM Username"
+  validation {
+    error_message = "Username must be LESS THAN 15 characters"
+    condition     = length(var.win-username) <= 15
+  }
+}
+
 
 variable "win-password" {
   type        = string
