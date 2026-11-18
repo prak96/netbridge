@@ -81,6 +81,7 @@ variable "win-username" {
 variable "win-password" {
   type        = string
   description = "Enter VM Password"
+  sensitive = true          ##  Protect your credentials:
 }
 
 variable "osDisk" {
