@@ -10,3 +10,11 @@ New-AzResourceGroupDeployment `
 -ResourceGroupName $rg `
 -TemplateFile $template `
 -TemplateParameterFile $templatepara -verbose
+
+
+
+# $siloName = 'store015233'
+# $siloType = 'Standard_LRS'
+# $loc = "east us"
+# $rgName = "revisit-RG"
+# New-AzStorageAccount -name $siloname -resourcegroupname $rgName -type $siloType -location $loc

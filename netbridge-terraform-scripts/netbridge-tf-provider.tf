@@ -10,11 +10,6 @@ terraform {
       source  = "hashicorp/http"
       version = "~> 3.4"
     }
-
-    random = {
-      source = "hashicorp/random"
-      version = "~> 3.0"
-    }
   }
 }
 
@@ -22,6 +17,33 @@ provider "azurerm" {
   features {}
 }
 
+resource "random_string" "resource_code" {
+  length = 5
+  special = false
+  upper = false
+}
+
+resource "azurerm_storage_account" "tfstate" {
+  account_replication_type = var.storage_replication_type
+  account_tier = var.account_tier
+  location = var.rg_location
+  name = "tfstatestore233${random_string.resource_code.result}"
+  resource_group_name = azurerm_resource_group.my_rg.name
+  
+}
+
+resource "azurerm_storage_container" "tfstate" {
+  name = "tfstate"
+  storage_account_id = azurerm_storage_account.tfstate.id
+  container_access_type = "private"
+}
+
+
+
 data "http" "my_publicIP" {
   url = "https://api.ipify.org"
 }
+
+
+
+

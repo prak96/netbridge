@@ -59,6 +59,8 @@ resource "azurerm_network_security_group" "nsg" {
     "service" = "networkSecurityGroup-${var.env_names[count.index]}"
   })
 }
+
+
 # NSG Association with Subnets!
 resource "azurerm_subnet_network_security_group_association" "associateSubnetNSG" {
   count = length(var.env_names)

@@ -1,17 +1,17 @@
 
 
 
-output "win-vm-ip" {
+# output "win-vm-ip" {
 
-  description = "VM private IPs"
-  value = [
-    for vnic in azurerm_network_interface.vmnic :
-    {
-      vm_name       = vnic.name
-      vm_ip_address = vnic.ip_configuration[0].private_ip_address
-    }
-  ]
-}
+#   description = "VM private IPs"
+#   value = [
+#     for vnic in azurerm_network_interface.vmnic :
+#     {
+#       vm_name       = vnic.name
+#       vm_ip_address = vnic.ip_configuration[0].private_ip_address
+#     }
+#   ]
+# }
 
 
 output "subnet_cidrs" {
@@ -52,7 +52,7 @@ output "host_public_ip" {
 #   value       = azurerm_public_ip.BASTIONpublicIP.ip_address
 # }
 
-output "internal_lb_private_ip" {
-  description = "Private IP address of the shared Internal Load Balancer"
-  value = azurerm_lb.LB.private_ip_address
-}
+# output "internal_lb_private_ip" {
+#   description = "Private IP address of the shared Internal Load Balancer"
+#   value = azurerm_lb.LB.private_ip_address
+# }
