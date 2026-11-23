@@ -34,15 +34,22 @@ resource "azurerm_resource_group" "my_rg" {
 }
 
 
+# Azure Storage for tfstate
+
+## Storage ACCOUNT for tfstate
 resource "azurerm_storage_account" "tfstate" {
   account_replication_type = var.storage_replication_type
   account_tier = var.account_tier
   location = var.rg_location
   name = "tfstatestore233${random_string.resource_code.result}"
   resource_group_name = azurerm_resource_group.my_rg.name
+  tags = merge(local.my_tags, {
+    "service" = "storageAccount"
+  })
   
 }
 
+## Storage CONTAINER for tfstate
 resource "azurerm_storage_container" "tfstate" {
   name = "tfstate"
   storage_account_id = azurerm_storage_account.tfstate.id

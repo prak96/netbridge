@@ -14,7 +14,7 @@ locals {
 
   my_storage_replication_type = [
     "LRS",                                ## Must be in LOWERCASES in order to be WORKED since declared lower() function in variable!!
-    "GRS",
+    "GRS",                                ## Must be in UPPERCASES in order to be WORKED if declared upper() function in variable!!
     "ZRS",
     "GZRS"
   ]
