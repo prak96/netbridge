@@ -9,7 +9,7 @@ netbridge-terraform-backup-20261120/
 *.tfplan.json 
 
 # Terraform variable files containing secrets 
-*.tfvars 
+*.tfvars
 *.tfvars.json 
 
 # Crash logs 
