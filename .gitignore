@@ -1,5 +1,7 @@
 # Terraform 
-.terraform/ 
+.terraform/
+.terraform-azurerm-backup-stateFileToCloud/
+netbridge-terraform-backup-20261120/
 *.tfstate 
 *.tfstate.* 
 .terraform.tfstate.lock.info 
