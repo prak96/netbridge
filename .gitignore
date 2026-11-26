@@ -4,7 +4,7 @@
 netbridge-terraform-backup-20261120/
 *.tfstate 
 *.tfstate.* 
-.terraform.tfstate.lock.info 
+.terraform.tfstate.lock.info
 *.tfplan 
 *.tfplan.json 
 
