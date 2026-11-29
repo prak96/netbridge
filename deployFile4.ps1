@@ -10,4 +10,3 @@ New-AzResourceGroupDeployment `
 -ResourceGroupName $rg `
 -TemplateFile $template `
 -TemplateParameterFile $templatepara -verbose
-
