@@ -90,8 +90,6 @@ variable "gateway-cidr" {
 
 
 
-
-
 variable "env_names" {
   type        = list(string)
   description = "Enter the environment names"
@@ -124,4 +122,7 @@ variable "osDisk" {
   }
 }
 
-
+variable "onprem_address_prefixes" {
+  type = list(string)
+  description = "Enter ONPREM address prefixes"
+}

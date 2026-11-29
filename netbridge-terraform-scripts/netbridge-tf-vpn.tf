@@ -16,6 +16,7 @@ resource "azurerm_virtual_network" "my_vnet2" {
 
 
 
+
 # Gateway Subnet for VPN
 resource "azurerm_subnet" "gatewaySubnet" {
   name                 = "GatewaySubnet"

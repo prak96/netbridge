@@ -70,24 +70,3 @@ resource "azurerm_subnet_network_security_group_association" "associateSubnetNSG
   subnet_id = azurerm_subnet.subnet[count.index].id
 
 }
-
-
-# Route Table
-resource "azurerm_route_table" "routeTable" {
-  location            = azurerm_resource_group.my_rg.location
-  name                = "${local.my_tags.project}-${local.my_tags.usedBy}-routeTable"
-  resource_group_name = azurerm_resource_group.my_rg.name
-  tags = merge(local.my_tags, {
-    "service" = "routeTable"
-  })
-}
-
-
-# resource "azurerm_route" "name" {
-#   address_prefix = "value"
-#   name = "value"
-#   next_hop_type = "value"
-#   resource_group_name = "value"
-#   route_table_name = "value"
-
-# }

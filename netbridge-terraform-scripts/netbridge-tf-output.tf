@@ -37,6 +37,11 @@ output "bastion_subnet_cidr" {
   value = azurerm_subnet.bastionSubnet.address_prefixes
 }
 
+output "private_endpoint_subnet_cidr" {
+  description = "My Private Endpoint Subnet"
+  value = azurerm_subnet.storagePrivateEndpointSubnet.address_prefixes
+}
+
 output "host_public_ip" {
   description = "Public IP address detected from the Terraform host"
   value       = trimspace(data.http.my_publicIP.response_body)
@@ -56,3 +61,4 @@ output "internal_lb_private_ip" {
   description = "Private IP address of the shared Internal Load Balancer"
   value = azurerm_lb.LB.private_ip_address
 }
+
