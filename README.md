@@ -12,6 +12,12 @@ to provision and manage a segmented cloud environment with private networking, W
 
 The project focuses on reusable infrastructure provisioning, network isolation, workload availability, and integrating Azure resources with an existing VPN-connected environment.
 
+## Project Plan
+
+<img width="1855" height="1545" alt="image" src="https://github.com/user-attachments/assets/0f0539ca-8bf4-4c5f-9f15-5d88db8d61fb" />
+
+Details provided over architecture.md
+
 ## Key Implementations
 
 - **Network Architecture:** Designed workload and VPN virtual networks with environment-specific subnet segmentation.
