@@ -9,7 +9,8 @@ The netBridge project uses two Azure Virtual Networks to separate workload infra
 | Workload VNet | `172.27.0.0/16` | Azure workload resources |
 | VPN VNet | `192.168.0.0/16` | Existing VPN connectivity |
 
-<img width="2332" height="2072" alt="image" src="https://github.com/user-attachments/assets/c600625a-b2c8-428b-88c7-8153c6f88c63" />
+<img width="2332" height="2072" alt="image" src="https://github.com/user-attachments/assets/e922b00d-97cf-41b0-bc1a-3397501c6d57" />
+
 
 
 The address spaces are selected to support subnet segmentation and avoid overlap between the two VNets. On-premises address ranges must also be checked before establishing connectivity.
