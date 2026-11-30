@@ -6,7 +6,10 @@ netBridge is an Azure infrastructure automation project built using Terraform. I
 
 The architecture is designed around modular infrastructure components, controlled network communication and reusable Terraform configurations.
 
-![alt text](image.png)
+<img width="1849" height="1540" alt="image" src="https://github.com/user-attachments/assets/a283bd00-b119-418e-b063-f23c2d1d4419" />
+
+
+
 
 ## 2. Architecture Components
 
