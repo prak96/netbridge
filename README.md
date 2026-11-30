@@ -16,7 +16,7 @@ The project focuses on reusable infrastructure provisioning, network isolation, 
 
 <img width="1855" height="1545" alt="image" src="https://github.com/user-attachments/assets/0f0539ca-8bf4-4c5f-9f15-5d88db8d61fb" />
 
-Details provided over architecture.md
+Details provided over [architecture.md](https://github.com/prak96/netbridge/blob/features/side/docs/architecture.md)
 
 ## Key Implementations
 
