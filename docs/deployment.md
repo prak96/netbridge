@@ -135,6 +135,12 @@ After deployment, inspect the following:
 
 ## 9. Cleanup
 
+Delete Resources using command:
+
+```bash
+terraform destroy
+```
+
 Before removing resources:
 
 ```bash
